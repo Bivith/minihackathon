@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Online Bookstore{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">BookHaven</a>
+      <form class="search-form" action="{{ url_for('index') }}" method="get">
+        <input name="q" value="{{ q|default('') }}" placeholder="Search books, authors..." />
+        <button type="submit">Search</button>
+      </form>
+      <nav class="nav">
+        <a href="{{ url_for('cart') }}">Cart
+          {% set total_qty = 0 %}
+          {% for v in session.get('cart', {}).values() %}
+            {% set total_qty = total_qty + v %}
+          {% endfor %}
+          <span class="cart-count">{{ total_qty }}</span>
+        </a>
+        <a href="{{ url_for('admin_login') }}" class="muted">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© {{ (config.get('SITE_YEAR') or '') or "" }} BookHaven • Simple Flask + MongoDB Bookstore</p>
+    </div>
+  </footer>
+</body>
+</html>

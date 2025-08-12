@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Orders - BookHaven{% endblock %}
+{% block content %}
+  <h1>Orders</h1>
+  <table class="simple-table">
+    <thead><tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>{{ o._id }}</td>
+          <td>{{ o.customer_name }}<br><small>{{ o.email }}</small></td>
+          <td>{{ o.created_at.strftime("%Y-%m-%d %H:%M") if o.created_at else '-' }}</td>
+          <td>₹{{ '%.2f'|format(o.total) }}</td>
+          <td>{{ o.status }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin_update_status', order_id=o._id) }}">
+              <select name="status">
+                <option {% if o.status=='placed' %}selected{% endif %}>placed</option>
+                <option {% if o.status=='processing' %}selected{% endif %}>processing</option>
+                <option {% if o.status=='shipped' %}selected{% endif %}>shipped</option>
+                <option {% if o.status=='delivered' %}selected{% endif %}>delivered</option>
+                <option {% if o.status=='cancelled' %}selected{% endif %}>cancelled</option>
+              </select>
+              <button class="btn" type="submit">Update</button>
+            </form>
+            <details>
+              <summary>Items</summary>
+              <ul>
+                {% for it in o.items %}
+                  <li>{{ it.title }} × {{ it.qty }} — ₹{{ '%.2f'|format(it.subtotal) }}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - BookHaven{% endblock %}
+{% block content %}
+  <h1>Admin Dashboard</h1>
+  <div class="admin-grid">
+    <div class="card small">
+      <h3>Books</h3>
+      <p>{{ total_books }}</p>
+      <a class="btn" href="{{ url_for('admin_books') }}">Manage</a>
+    </div>
+    <div class="card small">
+      <h3>Orders</h3>
+      <p>{{ total_orders }}</p>
+      <a class="btn" href="{{ url_for('admin_orders') }}">View Orders</a>
+    </div>
+    <div class="card small">
+      <h3>Total Sales</h3>
+      <p>₹{{ '%.2f'|format(total_sales|default(0.0)) }}</p>
+      <a class="btn" href="{{ url_for('admin_sales') }}">Sales</a>
+    </div>
+  </div>
+
+  {% if sales_mode %}
+    <h2>Sales Reports</h2>
+    <h3>Daily (last 30 days)</h3>
+    <table class="simple-table"><thead><tr><th>Date</th><th>Orders</th><th>Sales</th></tr></thead>
+      <tbody>
+      {% for d in daily %}
+        <tr><td>{{ d._id }}</td><td>{{ d.orders }}</td><td>₹{{ '%.2f'|format(d.total_sales) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Weekly (last 12 weeks)</h3>
+    <table class="simple-table"><thead><tr><th>Year-Week</th><th>Orders</th><th>Sales</th></tr></thead>
+      <tbody>
+      {% for w in weekly %}
+        <tr><td>{{ w._id }}</td><td>{{ w.orders }}</td><td>₹{{ '%.2f'|format(w.total_sales) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

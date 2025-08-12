@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - BookHaven{% endblock %}
+{% block content %}
+  <h1>Admin Login</h1>
+  <form method="post" class="auth-form">
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button class="btn primary" type="submit">Login</button>
+  </form>
+{% endblock %}

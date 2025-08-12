@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed - BookHaven{% endblock %}
+{% block content %}
+  <h1>Thank you! Your order is placed.</h1>
+  <p>Order ID: <strong>{{ order_id }}</strong></p>
+  <p>We sent a confirmation to {{ order.email }} (simulated).</p>
+  <a href="{{ url_for('index') }}" class="btn">Continue shopping</a>
+{% endblock %}

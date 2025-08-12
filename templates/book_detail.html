@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} - BookHaven{% endblock %}
+{% block content %}
+  <div class="detail">
+    <div class="media-large">
+      {% if book.image %}
+        <img src="{{ book.image }}" alt="{{ book.title }}">
+      {% else %}
+        <div class="placeholder">No image</div>
+      {% endif %}
+    </div>
+    <div class="info">
+      <h1>{{ book.title }}</h1>
+      <p class="muted">By {{ book.author }}</p>
+      <p class="price large">₹{{ '%.2f'|format(book.price) }}</p>
+      <p>{{ book.description or "No description provided." }}</p>
+
+      <form action="{{ url_for('add_to_cart', book_id=book._id) }}" method="post">
+        <label>Quantity</label>
+        <input type="number" name="qty" min="1" value="1">
+        <button class="btn primary">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

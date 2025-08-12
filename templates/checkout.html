@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Checkout - BookHaven{% endblock %}
+{% block content %}
+  <h1>Checkout</h1>
+  <div class="checkout-grid">
+    <div>
+      <h3>Order Summary</h3>
+      <ul class="order-summary">
+        {% for it in items %}
+          <li>{{ it.book.title }} × {{ it.qty }} — ₹{{ '%.2f'|format(it.subtotal) }}</li>
+        {% endfor %}
+      </ul>
+      <p class="price large">Total: ₹{{ '%.2f'|format(total) }}</p>
+    </div>
+
+    <div>
+      <h3>Shipping Details</h3>
+      <form method="post" class="checkout-form">
+        <label>Full name</label>
+        <input type="text" name="name" required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Address</label>
+        <textarea name="address" rows="4" required></textarea>
+        <button class="btn primary" type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

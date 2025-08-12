@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Manage Books - BookHaven{% endblock %}
+{% block content %}
+  <h1>Manage Books</h1>
+  <a class="btn primary" href="{{ url_for('admin_add_book') }}">Add New Book</a>
+  <table class="simple-table">
+    <thead><tr><th>Title</th><th>Author</th><th>Price</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for book in books %}
+        <tr>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>₹{{ '%.2f'|format(book.price) }}</td>
+          <td>
+            <a class="btn" href="{{ url_for('admin_edit_book', book_id=book._id) }}">Edit</a>
+            <form style="display:inline" method="post" action="{{ url_for('admin_delete_book', book_id=book._id) }}">
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
